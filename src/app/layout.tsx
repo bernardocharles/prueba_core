@@ -1,36 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { AppNav } from "@/components/app-nav";
-import { isDemoMode } from "@/lib/demo";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FacturaSmart MX",
-  description: "Factura tus tickets de compra con una foto",
-  applicationName: "FacturaSmart",
-  appleWebApp: { capable: true, title: "FacturaSmart", statusBarStyle: "default" },
-  formatDetection: { telephone: false },
-  manifest: "/manifest.webmanifest",
+  title: "GEO Insights — Qué entiende la IA de tu marca",
+  description: "Audita señales técnicas y editoriales para motores generativos e interpreta el contenido de marca en web y redes.",
 };
-
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F2F2F7" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const demo = isDemoMode();
   return (
-    <html lang="es-MX">
+    <html lang="es">
       <body className="min-h-dvh">
-        <AppNav demo={demo} />
-        <div className="pt-safe mx-auto w-full max-w-3xl px-4 pb-[calc(env(safe-area-inset-bottom)+88px)] md:px-6 md:pb-16">
-          {children}
-        </div>
+        <header className="material sticky top-0 z-40 border-b border-line/60">
+          <nav className="mx-auto flex h-12 max-w-6xl items-center gap-6 px-5 text-[13px]">
+            <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+              <span aria-hidden className="grid h-6 w-6 place-items-center rounded-[7px] bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] text-[11px] font-bold text-white">G</span>
+              GEO Insights
+            </Link>
+            <Link href="/" className="text-ink2 hover:text-ink">Resumen</Link>
+            <Link href="/brands" className="text-ink2 hover:text-ink">Marcas</Link>
+            <a href="/api/services" className="ml-auto text-ink2 hover:text-ink">API</a>
+          </nav>
+        </header>
+        <main className="mx-auto max-w-6xl px-5 pb-24 pt-8">{children}</main>
       </body>
     </html>
   );
