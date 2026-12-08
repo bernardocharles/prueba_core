@@ -21,3 +21,8 @@ public/samples/*
 
 # servicios y almacenamiento local de desarrollo
 .data/
+
+# firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
